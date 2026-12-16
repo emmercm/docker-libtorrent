@@ -1,7 +1,7 @@
 # Instructions on building libtorrent:
 #   https://github.com/arvidn/libtorrent/blob/RC_1_2/docs/building.rst
 
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 ARG VERSION=1.2.[0-9]\\+
 
@@ -72,7 +72,7 @@ RUN cd libtorrent && \
     # Strip leaked CMake imported-target names from the generated pkg-config file
     sed -i 's/ *-lIconv::Iconv//g' /staging/usr/lib/pkgconfig/libtorrent-rasterbar.pc
 
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 
